@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Anniversary Celebration</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    padding:0;
+    font-family:cursive;
+    overflow-x:hidden;
+}
+
+/* ================= FRONT PAGE ================= */
+
+#page1{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffdde1);
+    text-align:center;
+    padding:20px;
+}
+
+.title{
+    font-size:clamp(32px, 8vw, 65px);
+    font-style:italic;
+    font-weight:bold;
+    color:white;
+    text-shadow:0 0 10px #fff,
+                0 0 20px #ff4da6,
+                0 0 40px #ff1a75,
+                0 0 80px #ff1a75;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #fff,0 0 20px #ff4da6;}
+    to{ text-shadow:0 0 20px #fff,0 0 40px #ff1a75;}
+}
+
+.btn{
+    margin-top:30px;
+    padding:12px 35px;
+    font-size:clamp(16px, 4vw, 20px);
+    border:none;
+    border-radius:30px;
+    background:#ff1a75;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 20px #ff1a75;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 40px #ff1a75;
+}
+
+/* ================= SECOND PAGE ================= */
+
+#page2{
+    display:none;
+    min-height:100vh;
+    background:linear-gradient(135deg,#1e3c72,#2a5298,#ff512f);
+    text-align:center;
+    color:white;
+    position:relative;
+    overflow:hidden;
+    padding:20px;
+}
+
+/* Confetti */
+.confetti{
+    position:absolute;
+    width:8px;
+    height:8px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-100px) rotate(0deg);}
+    100%{transform:translateY(100vh) rotate(360deg);}
+}
+
+/* Balloons */
+.balloon{
+    position:absolute;
+    width:30px;
+    height:40px;
+    border-radius:50%;
+    animation: float 6s infinite;
+}
+
+@keyframes float{
+    0%{bottom:-100px;}
+    100%{bottom:100vh;}
+}
+
+/* Letter Animation */
+.letter{
+    font-size:clamp(28px, 6vw, 55px);
+    font-weight:bold;
+    font-style:italic;
+    opacity:0;
+    display:inline-block;
+    animation: show 0.5s forwards;
+}
+
+@keyframes show{
+    to{opacity:1;}
+}
+
+/* Heart */
+.heart{
+    font-size:clamp(40px, 8vw, 70px);
+    color:red;
+    text-shadow:0 0 20px red,0 0 40px pink;
+    animation: heartbeat 1s infinite;
+    margin-top:10px;
+}
+
+@keyframes heartbeat{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+}
+
+/* Photo */
+.photo img{
+    width:90%;
+    max-width:280px;
+    border-radius:20px;
+    box-shadow:0 0 20px white;
+    margin-top:20px;
+}
+
+/* Wish Box */
+.wish-box{
+    margin:20px auto;
+    width:90%;
+    max-width:600px;
+    padding:18px;
+    background:rgba(255,255,255,0.2);
+    border-radius:20px;
+    backdrop-filter:blur(5px);
+    box-shadow:0 0 20px white;
+    font-size:clamp(14px, 3.5vw, 18px);
+}
+
+/* Creator Line */
+.creator{
+    margin-top:15px;
+    font-style:italic;
+    font-weight:bold;
+    font-size:clamp(14px, 3.5vw, 18px);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<div id="page1">
+    <div>
+        <div class="title">✨ Happy ANNIVERSARY ✨</div>
+        <button class="btn" onclick="startCelebration()">🎉 Celebrate 🎉</button>
+    </div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div id="page2">
+
+    <!-- Balloons -->
+    <div class="balloon" style="left:10%; background:pink;"></div>
+    <div class="balloon" style="left:30%; background:yellow;"></div>
+    <div class="balloon" style="left:60%; background:cyan;"></div>
+    <div class="balloon" style="left:80%; background:orange;"></div>
+
+    <div id="textContainer" style="margin-top:80px;"></div>
+
+    <div class="heart">❤️</div>
+
+    <div class="photo">
+        <!-- Replace with your image -->
+        <img src="C:\Users\RAJ KUMAR\OneDrive\Pictures\cyborg.digitalart_14040422_145131643.jpg" alt="Birthday Photo">
+    </div>
+
+    <div class="wish-box">
+        Happy anniversary to the most loving and inspiring couple I know -
+         Mom and Dad! Your love story is one of the most beautiful things
+        I've ever witnessed. You've shown me what true love looks like,
+        and I'm so grateful to have you both as my parents. 
+        Here's to many more years of love, laughter, and adventure together!
+         May your bond continue to grow stronger with each passing day. 
+                     I love you both so much!
+    </div>
+
+    <div class="creator">
+        Made with ❤️ by Your Loving Creator
+    </div>
+
+</div>
+
+<script>
+
+function startCelebration(){
+
+    document.getElementById("page1").style.display="none";
+    document.getElementById("page2").style.display="block";
+
+    // Confetti
+    for(let i=0;i<80;i++){
+        let conf=document.createElement("div");
+        conf.className="confetti";
+        conf.style.left=Math.random()*100+"vw";
+        conf.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+        conf.style.animationDuration=(Math.random()*3+2)+"s";
+        document.getElementById("page2").appendChild(conf);
+    }
+
+    // Letter Animation
+    let text="HAPPY ANNIVERSARY";
+    let container=document.getElementById("textContainer");
+
+    for(let i=0;i<text.length;i++){
+        let span=document.createElement("span");
+        span.innerHTML=text[i];
+        span.className="letter";
+        span.style.animationDelay=i*0.2+"s";
+        container.appendChild(span);
+    }
+}
+
+</script>
+
+</body>
+</html>
